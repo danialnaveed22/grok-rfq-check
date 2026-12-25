@@ -1,0 +1,12 @@
+{
+  "lines": [
+    {"id": "A", "factors": [3, 12, 50], "unit": "piece"},
+    {"id": "B", "factors": [3, 12, 0], "unit": "piece"},
+    {"id": "C", "factors": [12, 10], "unit": "pair"},
+    {"id": "D", "factors": [120], "unit": "piece"},
+    {"id": "E", "factors": [24], "unit": "piece"},
+    {"id": "F", "factors": [8], "unit": "pair"},
+    {"id": "G", "factors": [0], "unit": "piece"},
+    {"id": "H", "factors": [4, 25], "unit": "pair"}
+  ]
+}

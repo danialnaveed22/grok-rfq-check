@@ -4,16 +4,27 @@ A buyer writes **قفازات عمل، ١٢ علبة، كل علبة ١٠ أزو
 
 This small Arabic and English evaluation separates two jobs. Grok extracts the quantity, packing factors and unit from a request for quotation (RFQ). Python checks the numbers against the text, multiplies the factors and compares the result with a proposed offer. The model never sees the offer or the answer key.
 
-## Try it in 30 seconds
+## Why I built this
+
+I run a safety equipment business in Saudi Arabia and build tools that help our team prepare quotations and check incoming purchase orders. Buyers switch between Arabic and English, sometimes in the same line. A number copied perfectly into the wrong unit can still leave a site short of supplies.
+
+I want to know when a model should flag an incomplete request. Compare A and B below. Only one buyer gave enough information to calculate 1,800 masks. My next test is whether the same check works when a buyer corrects a pack size in a follow-up email.
+
+## Replay a real Grok response in 30 seconds
+
+**Grok Fast in web chat, 25 December 2026.** In one run on eight invented requests, all eight sets of factors and units matched the labels. The Python check flagged four offers for review and cleared none of the four expected holds. This small run tests the chat prompt. The API adapter has separate local tests with a simulated response.
+
+The [saved answer](examples/grok-fast.json) contains the returned JSON with whitespace adjusted. To reproduce the score, download or clone this repository and run the first command below. The second prints the exact input for a fresh chat. Both run offline.
 
 Python 3.10 or later, no packages to install.
 
 ```sh
-python rfq.py
+python rfq.py --answer examples/grok-fast.json
+python rfq.py --prompt
 python -m unittest -v
 ```
 
-The default run uses hand-labelled examples. These are expected decisions, **not measured model performance**.
+Running `python rfq.py` without arguments uses hand-labelled examples. The table shows the expected decisions.
 
 | Case | What the buyer wrote | Draft offer | Expected check |
 | --- | --- | --- | --- |
